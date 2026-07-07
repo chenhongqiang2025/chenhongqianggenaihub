@@ -1,0 +1,1064 @@
+<!doctype html>
+<!--
+  Richard Chen · Personal Site
+  © 2026 Richard Chen (陳宏强 · Hong Qiang Chen · chenhongqiang). All Rights Reserved.
+  https://github.com/chenhongqiang2025 · https://chenhongqiang2025.github.io/chenhongqianggenaihub
+  Version: 1.1 · Updated: 2026-07-07
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=yes" />
+<title>Richard Chen · 陳宏强 — Generative AI Solutions Architect</title>
+<meta name="description" content="Richard Chen (陳宏强 · Hong Qiang Chen · chenhongqiang) — Generative AI Global Solutions Architect & BD. Personal site & AI-powered knowledge base. © 2026 All Rights Reserved." />
+<meta name="author" content="Richard Chen (陳宏强 · chenhongqiang)" />
+<meta name="copyright" content="© 2026 Richard Chen. All Rights Reserved." />
+<meta name="theme-color" content="#050614" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="HQC" />
+<meta name="mobile-web-app-capable" content="yes" />
+
+<!-- Icons -->
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<link rel="apple-touch-icon" href="./favicon.svg" />
+<link rel="mask-icon" href="./favicon.svg" color="#a855f7" />
+
+<!-- Open Graph / Social -->
+<meta property="og:title" content="Richard Chen · 陳宏强 — Generative AI Solutions Architect" />
+<meta property="og:description" content="Personal site & AI-powered knowledge base · IBM FNC (Dalian) · © 2026 Richard Chen" />
+<meta property="og:type" content="profile" />
+<meta property="og:url" content="https://chenhongqiang2025.github.io/chenhongqianggenaihub" />
+<meta property="og:image" content="./favicon.svg" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Richard Chen · Generative AI Solutions Architect" />
+<meta name="twitter:description" content="陳宏强 · Personal site & AI-powered knowledge base" />
+
+<!-- Structured Data · Person -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Richard Chen",
+  "alternateName": ["陳宏强", "陈宏强", "Hong Qiang Chen", "chenhongqiang"],
+  "jobTitle": "Generative AI Global Solutions Architect · Business Development",
+  "worksFor": { "@type": "Organization", "name": "IBM FNC China (Future-Now-Center China)" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Dalian", "addressCountry": "CN" },
+  "url": "https://chenhongqiang2025.github.io/chenhongqianggenaihub",
+  "sameAs": ["https://github.com/chenhongqiang2025"]
+}
+</script>
+
+<!-- 聊天挂件端点：部署 Cloudflare Worker 后把此处 content 替换为您的 Worker URL -->
+<meta name="chat-endpoint" content="" />
+
+<!-- Tailwind (CDN) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: { 950: '#050614', 900: '#0a0d24', 800: '#111539', 700: '#1c2050' },
+          neon: { cyan: '#00e5ff', violet: '#a855f7', magenta: '#ec4899', lime: '#84ff8f' }
+        },
+        fontFamily: {
+          sans: ['Inter', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'],
+          mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+        },
+        animation: {
+          'gradient-x': 'gradient-x 8s ease infinite',
+          'float': 'float 6s ease-in-out infinite',
+          'glow': 'glow 2.4s ease-in-out infinite alternate'
+        },
+        keyframes: {
+          'gradient-x': {
+            '0%, 100%': { 'background-position': '0% 50%' },
+            '50%': { 'background-position': '100% 50%' }
+          },
+          'float': { '0%,100%':{transform:'translateY(0)'},'50%':{transform:'translateY(-14px)'} },
+          'glow': { '0%':{filter:'drop-shadow(0 0 6px rgba(0,229,255,.35))'}, '100%':{filter:'drop-shadow(0 0 22px rgba(168,85,247,.65))'} }
+        }
+      }
+    }
+  }
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<!-- Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<!-- tsParticles -->
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+  :root {
+    color-scheme: dark;
+    --sat: env(safe-area-inset-top);
+    --sab: env(safe-area-inset-bottom);
+    --sal: env(safe-area-inset-left);
+    --sar: env(safe-area-inset-right);
+  }
+  html, body { background: #050614; color: #e9ecff; }
+  body {
+    overflow-x: hidden;
+    padding-left: var(--sal);
+    padding-right: var(--sar);
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* iOS Safari 顶栏适配 · nav 加上 safe-area-inset-top */
+  nav.fixed { top: calc(1rem + var(--sat)) !important; }
+  /* prefers-reduced-motion 尊重系统偏好 */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  }
+
+  /* subtle grid background */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(168,85,247,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* aurora blob */
+  .aurora {
+    position: absolute; inset: -10% -10% -10% -10%;
+    background:
+      radial-gradient(40rem 30rem at 15% 20%, rgba(168,85,247,.22), transparent 60%),
+      radial-gradient(36rem 26rem at 85% 30%, rgba(0,229,255,.18), transparent 60%),
+      radial-gradient(30rem 22rem at 60% 80%, rgba(236,72,153,.16), transparent 60%);
+    filter: blur(20px);
+    pointer-events:none;
+  }
+
+  /* glass card */
+  .glass {
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    box-shadow: 0 30px 80px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06);
+  }
+
+  .glass-strong {
+    background: linear-gradient(180deg, rgba(20,25,60,0.72), rgba(10,13,36,0.55));
+    border: 1px solid rgba(168,85,247,0.22);
+    backdrop-filter: blur(18px) saturate(160%);
+  }
+
+  /* gradient text */
+  .grad-text {
+    background: linear-gradient(90deg,#a855f7,#00e5ff 55%,#ec4899);
+    background-size: 200% 200%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-x 8s ease infinite;
+  }
+  .grad-text-fast {
+    background: linear-gradient(90deg,#00e5ff,#a855f7);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* neon border */
+  .neon-border { position: relative; }
+  .neon-border::before {
+    content:''; position:absolute; inset:-1px; border-radius:inherit;
+    background: linear-gradient(120deg,#00e5ff33,#a855f733,#ec489933,#00e5ff33);
+    z-index:-1; filter: blur(6px); opacity:.6;
+  }
+
+  /* scroll indicator */
+  .scroll-progress { position: fixed; top:0; left:0; height:2px; width:0%; background:linear-gradient(90deg,#00e5ff,#a855f7,#ec4899); z-index:100; box-shadow:0 0 12px #a855f7; }
+
+  /* section reveal */
+  .reveal { opacity: 0; transform: translateY(24px); }
+
+  /* button */
+  .btn-neon {
+    position: relative; padding: .75rem 1.4rem; border-radius: 999px;
+    background: linear-gradient(90deg,#00e5ff33,#a855f733);
+    border: 1px solid rgba(168,85,247,.35);
+    color:#fff; font-weight:600; letter-spacing:.02em;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-neon:hover { transform: translateY(-2px); box-shadow: 0 0 24px rgba(0,229,255,.45), 0 0 40px rgba(168,85,247,.35); }
+
+  /* tag */
+  .tag {
+    display:inline-flex; align-items:center; gap:.4rem;
+    padding: .28rem .7rem; border-radius: 999px;
+    font-size: .78rem; letter-spacing:.02em;
+    background: rgba(0,229,255,.08); border: 1px solid rgba(0,229,255,.22); color:#c8f7ff;
+  }
+  .tag.violet { background: rgba(168,85,247,.08); border-color: rgba(168,85,247,.28); color:#e6d6ff; }
+  .tag.magenta { background: rgba(236,72,153,.08); border-color: rgba(236,72,153,.28); color:#ffd6e8; }
+  .tag.lime { background: rgba(132,255,143,.08); border-color: rgba(132,255,143,.3); color:#cbffcf; }
+
+  /* timeline dot */
+  .tl-dot { box-shadow: 0 0 0 4px rgba(0,229,255,.15), 0 0 22px rgba(0,229,255,.65); }
+
+  /* custom scrollbar */
+  ::-webkit-scrollbar { width:10px; height:10px; }
+  ::-webkit-scrollbar-track { background: #08091f; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#a855f7,#00e5ff); border-radius: 8px; }
+
+  /* cursor */
+  #cursor { position: fixed; width: 22px; height: 22px; border: 1.5px solid rgba(0,229,255,.7); border-radius: 999px; transform: translate(-50%,-50%); pointer-events:none; z-index: 90; transition: transform .15s ease, background .2s ease, border-color .2s ease; mix-blend-mode: exclusion; }
+  #cursor.hover { transform: translate(-50%,-50%) scale(1.6); background: rgba(0,229,255,.15); border-color: rgba(168,85,247,.9); }
+  @media (pointer: coarse) { #cursor { display:none; } }
+
+  /* 3D tilt cards */
+  .tilt { transform-style: preserve-3d; will-change: transform; }
+  .tilt-inner { transform: translateZ(30px); }
+
+  /* soft divider */
+  .divider {
+    height: 1px; background: linear-gradient(90deg, transparent, rgba(168,85,247,.4), rgba(0,229,255,.4), transparent);
+  }
+
+  /* section headers */
+  .section-eyebrow { letter-spacing:.28em; text-transform: uppercase; font-size:.72rem; color:#8b95d2; }
+  .section-title { font-weight:800; line-height:1.05; }
+
+  /* skill orb */
+  .orb {
+    position: absolute; width: 80px; height: 80px; border-radius: 999px;
+    display:flex; align-items:center; justify-content:center; text-align:center; font-weight:600; font-size:.78rem;
+    background: rgba(10,13,36,.7); border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 0 20px rgba(0,229,255,.15);
+    backdrop-filter: blur(6px);
+  }
+
+  /* particle canvas positioning */
+  #tsparticles { position: absolute; inset:0; z-index: 0; }
+  #hero-3d { position: absolute; inset:0; z-index: 1; }
+  .hero-content { position: relative; z-index: 5; }
+
+  /* KB card hover */
+  .kb-card { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease; }
+  .kb-card:hover { transform: translateY(-6px); border-color: rgba(0,229,255,.5); box-shadow: 0 30px 60px -30px rgba(0,229,255,.35); }
+
+  /* code look for monospace lines */
+  .mono-line { font-family: 'JetBrains Mono', ui-monospace, monospace; color:#8fa4ff; font-size:.82rem; }
+
+  /* subtle noise */
+  .noise::after {
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/></svg>");
+    opacity: .04; mix-blend-mode: overlay;
+  }
+</style>
+</head>
+<body class="font-sans antialiased selection:bg-neon-violet/40 selection:text-white">
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<div id="cursor"></div>
+
+<!-- ============== NAV ============== -->
+<nav class="fixed top-4 left-1/2 -translate-x-1/2 z-50 glass rounded-full px-4 py-2 flex items-center gap-2">
+  <a href="#top" class="flex items-center gap-2 pl-2 pr-3 py-1">
+    <span class="inline-block w-2 h-2 rounded-full bg-neon-cyan shadow-[0_0_10px_#00e5ff]"></span>
+    <span class="font-bold tracking-wide text-sm">HQC</span>
+  </a>
+  <div class="hidden md:flex items-center text-sm text-white/80">
+    <a href="#profile" class="px-3 py-1 hover:text-neon-cyan transition">Profile</a>
+    <a href="#timeline" class="px-3 py-1 hover:text-neon-cyan transition">Journey</a>
+    <a href="#skills" class="px-3 py-1 hover:text-neon-cyan transition">Skills</a>
+    <a href="#constraints" class="px-3 py-1 hover:text-neon-cyan transition">Constraints</a>
+    <a href="#kb" class="px-3 py-1 hover:text-neon-cyan transition">Knowledge Base</a>
+    <a href="#contact" class="px-3 py-1 hover:text-neon-cyan transition">Contact</a>
+  </div>
+  <a href="#contact" class="ml-1 btn-neon text-sm">Let's talk</a>
+</nav>
+
+<!-- ============== HERO ============== -->
+<section id="top" class="relative min-h-screen w-full overflow-hidden noise">
+  <div class="aurora"></div>
+  <div class="absolute inset-0 grid-bg opacity-40"></div>
+  <div id="tsparticles"></div>
+  <canvas id="hero-3d"></canvas>
+
+  <div class="hero-content relative max-w-6xl mx-auto px-6 pt-40 md:pt-52 pb-20">
+    <div class="flex flex-wrap gap-2 mb-6 reveal">
+      <span class="tag">● IBM · FNC · Dalian</span>
+      <span class="tag violet">Generative AI Global Solutions Architect</span>
+      <span class="tag magenta">Business Development</span>
+      <span class="tag lime">Available for GenAI × Industrial engagements</span>
+    </div>
+
+    <h1 class="section-title text-5xl sm:text-6xl md:text-7xl lg:text-8xl reveal">
+      <span class="grad-text">陳宏强</span>
+    </h1>
+    <div class="mt-3 text-lg md:text-2xl text-white/80 font-medium reveal">
+      Hong Qiang Chen · <span class="grad-text-fast">Architecting Enterprise Generative AI</span>
+    </div>
+
+    <p class="mt-8 max-w-2xl text-white/70 text-base md:text-lg leading-relaxed reveal">
+      混合云与 RPA 出身，2023 年 7 月起全面转向企业级生成式 AI 的落地与解决方案设计。
+      <br/>技术架构 · 项目管控 · 商务 BD 三位一体，服务于 IBM 全球客户群。
+    </p>
+
+    <div class="mt-10 flex flex-wrap gap-3 reveal">
+      <a href="#profile" class="btn-neon">查看档案</a>
+      <a href="#kb" class="px-6 py-3 rounded-full border border-white/15 text-white/85 hover:border-neon-cyan hover:text-neon-cyan transition">进入知识库</a>
+      <a href="#contact" class="px-6 py-3 rounded-full border border-white/15 text-white/85 hover:border-neon-magenta hover:text-neon-magenta transition">合作洽谈</a>
+    </div>
+
+    <!-- KPI strip -->
+    <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-3 reveal">
+      <div class="glass rounded-2xl p-4">
+        <div class="mono-line">years.in_ibm</div>
+        <div class="text-3xl font-bold grad-text-fast">6-7</div>
+        <div class="text-xs text-white/60 mt-1">Band 7A · 深度体制经验</div>
+      </div>
+      <div class="glass rounded-2xl p-4">
+        <div class="mono-line">genai.pivot_from</div>
+        <div class="text-3xl font-bold grad-text-fast">2023.07</div>
+        <div class="text-xs text-white/60 mt-1">全面转向 GenAI 落地</div>
+      </div>
+      <div class="glass rounded-2xl p-4">
+        <div class="mono-line">stack.dimensions</div>
+        <div class="text-3xl font-bold grad-text-fast">3</div>
+        <div class="text-xs text-white/60 mt-1">Architect · PM · BD</div>
+      </div>
+      <div class="glass rounded-2xl p-4">
+        <div class="mono-line">location.cdi</div>
+        <div class="text-3xl font-bold grad-text-fast">0.8×</div>
+        <div class="text-xs text-white/60 mt-1">大连地域系数 vs 一线 1.2</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/50 text-xs tracking-widest animate-pulse">SCROLL ▾</div>
+</section>
+
+<!-- ============== PROFILE ============== -->
+<section id="profile" class="relative py-24 px-6 max-w-6xl mx-auto">
+  <div class="reveal">
+    <div class="section-eyebrow">01 · Identity</div>
+    <h2 class="section-title text-3xl md:text-5xl mt-2">身份坐标 <span class="grad-text">Who I Am</span></h2>
+    <p class="mt-4 text-white/70 max-w-2xl">这份档案会随每次对话滚动更新，作为所有分析、简历、路径决策的单一事实来源（Source of Truth）。</p>
+  </div>
+
+  <div class="mt-12 grid md:grid-cols-3 gap-5">
+    <div class="tilt glass rounded-2xl p-6 reveal">
+      <div class="tilt-inner">
+        <div class="mono-line mb-2">01 · 姓名</div>
+        <div class="text-2xl font-bold">陈宏强 / 陳宏强</div>
+        <div class="text-sm text-white/60 mt-1">Hong Qiang Chen</div>
+      </div>
+    </div>
+    <div class="tilt glass rounded-2xl p-6 reveal">
+      <div class="tilt-inner">
+        <div class="mono-line mb-2">02 · 常驻</div>
+        <div class="text-2xl font-bold">大连 · Dalian</div>
+        <div class="text-sm text-white/60 mt-1">中国 · 东北 · 沿海开放城市</div>
+      </div>
+    </div>
+    <div class="tilt glass rounded-2xl p-6 reveal">
+      <div class="tilt-inner">
+        <div class="mono-line mb-2">03 · 任职</div>
+        <div class="text-2xl font-bold">IBM · FNC China</div>
+        <div class="text-sm text-white/60 mt-1">Future-Now-Center China · 独立法人 · 受全球总部管控</div>
+      </div>
+    </div>
+    <div class="tilt glass rounded-2xl p-6 md:col-span-2 reveal">
+      <div class="tilt-inner">
+        <div class="mono-line mb-2">04 · 岗位</div>
+        <div class="text-2xl font-bold grad-text">Generative AI Global Solutions Architect · BD</div>
+        <div class="text-sm text-white/70 mt-2">技术架构设计 · 项目落地交付 · 客户商务拓展 一体化岗位，覆盖企业级 GenAI 应用层落地与整体解决方案设计。</div>
+      </div>
+    </div>
+    <div class="tilt glass rounded-2xl p-6 reveal">
+      <div class="tilt-inner">
+        <div class="mono-line mb-2">05 · 职级 & 薪酬</div>
+        <div class="text-2xl font-bold">Band 7A</div>
+        <div class="text-sm text-white/60 mt-1">已停留六至七年 · 税前月薪一万余 · 外企标准六险一金</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider max-w-6xl mx-auto"></div>
+
+<!-- ============== TIMELINE ============== -->
+<section id="timeline" class="relative py-24 px-6 max-w-6xl mx-auto">
+  <div class="reveal">
+    <div class="section-eyebrow">02 · Journey</div>
+    <h2 class="section-title text-3xl md:text-5xl mt-2">职业演进 <span class="grad-text">Technical Trajectory</span></h2>
+    <p class="mt-4 text-white/70 max-w-2xl">从混合云 & RPA 到企业级 GenAI 落地——一次清晰的技术栈迁移。</p>
+  </div>
+
+  <div class="mt-14 relative pl-8">
+    <div class="absolute left-2 top-0 bottom-0 w-px bg-gradient-to-b from-neon-cyan via-neon-violet to-neon-magenta opacity-60"></div>
+
+    <div class="relative mb-14 reveal">
+      <div class="absolute -left-6 top-2 w-4 h-4 rounded-full bg-neon-cyan tl-dot"></div>
+      <div class="glass rounded-2xl p-6 md:p-7">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="mono-line">Pre 2023-07</span>
+          <span class="tag">Phase I</span>
+        </div>
+        <h3 class="text-2xl font-bold mt-2">混合云架构 & RPA 流程自动化</h3>
+        <p class="mt-3 text-white/75 leading-relaxed">
+          深耕企业级混合云架构与 RPA 流程自动化。完整跑通"架构方案设计 → 项目交付落地 → 项目全流程管理"闭环，积累了扎实的行业项目资源与深厚的技术落地实操经验。
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="tag violet">Hybrid Cloud</span>
+          <span class="tag violet">RPA</span>
+          <span class="tag violet">Enterprise Architecture</span>
+          <span class="tag violet">Delivery</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative mb-14 reveal">
+      <div class="absolute -left-6 top-2 w-4 h-4 rounded-full bg-neon-violet tl-dot"></div>
+      <div class="glass rounded-2xl p-6 md:p-7">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="mono-line">2023-07 · Pivot</span>
+          <span class="tag violet">Phase II</span>
+        </div>
+        <h3 class="text-2xl font-bold mt-2">全面转向企业级生成式 AI</h3>
+        <p class="mt-3 text-white/75 leading-relaxed">
+          全面转向 GenAI 赛道，聚焦 <span class="text-neon-cyan">AI 应用层落地实施</span> 与 <span class="text-neon-cyan">企业级 AI 整体解决方案设计交付</span>，
+          岗位同时覆盖技术架构、项目管控、商务 BD，可独立完成方案架构 → 项目落地 → 客户开发的全流程。
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="tag">GenAI Application</span>
+          <span class="tag">Enterprise Solution</span>
+          <span class="tag">Presales SA</span>
+          <span class="tag magenta">Business Development</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative mb-14 reveal">
+      <div class="absolute -left-6 top-2 w-4 h-4 rounded-full bg-neon-magenta tl-dot"></div>
+      <div class="glass rounded-2xl p-6 md:p-7">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="mono-line">2024 - 2026 · Present</span>
+          <span class="tag magenta">Phase III</span>
+        </div>
+        <h3 class="text-2xl font-bold mt-2">复合能力沉淀 & 生态定位</h3>
+        <p class="mt-3 text-white/75 leading-relaxed">
+          在 IBM FNC 大连团队生成式 AI 领域的技术与综合落地能力处于靠前水平；同步观察全球化职业路径与工业 AI × OPC 生态方向的独立化机会。
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="tag lime">Ecosystem Interface</span>
+          <span class="tag lime">Industrial AI</span>
+          <span class="tag lime">OPC UA × LLM</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative reveal">
+      <div class="absolute -left-6 top-2 w-4 h-4 rounded-full bg-white/40 tl-dot"></div>
+      <div class="glass rounded-2xl p-6 md:p-7 opacity-90">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="mono-line">Next · 2026 - 2028</span>
+          <span class="tag">Phase IV · 规划中</span>
+        </div>
+        <h3 class="text-2xl font-bold mt-2">全球化职业跟踪 · 三路并行</h3>
+        <ul class="mt-3 text-white/75 leading-relaxed list-disc pl-5 space-y-1">
+          <li>路线 A：IBM 内部晋升 / 跨地区调动 / 全球轮岗</li>
+          <li>路线 B：国内一线大厂 GenAI 架构岗</li>
+          <li>路线 C：外企其他分支 / Remote / 独立顾问 / 工业 AI 生态创业</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider max-w-6xl mx-auto"></div>
+
+<!-- ============== SKILLS CONSTELLATION ============== -->
+<section id="skills" class="relative py-24 px-6 max-w-6xl mx-auto">
+  <div class="reveal">
+    <div class="section-eyebrow">03 · Skills</div>
+    <h2 class="section-title text-3xl md:text-5xl mt-2">能力星图 <span class="grad-text">Capability Constellation</span></h2>
+    <p class="mt-4 text-white/70 max-w-2xl">三条主线的能力叠加：技术架构 · 项目管控 · 商务 BD。三者同时具备，是真正的市场稀缺。</p>
+  </div>
+
+  <div class="mt-12 grid lg:grid-cols-2 gap-6">
+    <!-- Orbit 3D -->
+    <div class="relative glass rounded-2xl p-6 h-[480px] overflow-hidden">
+      <div class="mono-line mb-2">skill.orbit_view</div>
+      <div class="text-lg font-semibold mb-1">Skill Orbit · 3D</div>
+      <div class="text-xs text-white/60 mb-3">拖动 / 悬停以旋转 · 悬停节点查看细节</div>
+      <canvas id="skills-3d" class="absolute inset-0 top-24"></canvas>
+    </div>
+
+    <!-- Capability bars -->
+    <div class="glass rounded-2xl p-6 space-y-5">
+      <div class="mono-line mb-1">skill.matrix</div>
+      <div class="text-lg font-semibold">Capability Matrix</div>
+      <div class="space-y-4 mt-3">
+        <div>
+          <div class="flex justify-between text-sm"><span>GenAI 企业级解决方案架构</span><span class="text-neon-cyan">92</span></div>
+          <div class="h-2 rounded-full bg-white/5 mt-1 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-neon-cyan to-neon-violet" style="width:92%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm"><span>混合云架构 · Hybrid Cloud</span><span class="text-neon-cyan">88</span></div>
+          <div class="h-2 rounded-full bg-white/5 mt-1 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-neon-cyan to-neon-violet" style="width:88%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm"><span>RPA 流程自动化</span><span class="text-neon-cyan">86</span></div>
+          <div class="h-2 rounded-full bg-white/5 mt-1 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-neon-cyan to-neon-violet" style="width:86%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm"><span>项目全流程管控</span><span class="text-neon-violet">90</span></div>
+          <div class="h-2 rounded-full bg-white/5 mt-1 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-neon-violet to-neon-magenta" style="width:90%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm"><span>商务 BD · 客户拓展</span><span class="text-neon-magenta">85</span></div>
+          <div class="h-2 rounded-full bg-white/5 mt-1 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-neon-magenta to-neon-violet" style="width:85%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm"><span>技术演讲 & 客户方案宣讲</span><span class="text-neon-magenta">80</span></div>
+          <div class="h-2 rounded-full bg-white/5 mt-1 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-neon-magenta to-neon-cyan" style="width:80%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tag cloud -->
+  <div class="mt-8 glass rounded-2xl p-6 reveal">
+    <div class="mono-line mb-2">tags.tech_stack_snapshot</div>
+    <div class="text-lg font-semibold mb-4">Technology Snapshot</div>
+    <div class="flex flex-wrap gap-2">
+      <span class="tag">watsonx</span>
+      <span class="tag">Azure OpenAI</span>
+      <span class="tag">AWS Bedrock</span>
+      <span class="tag">Anthropic Claude</span>
+      <span class="tag">LangChain / LlamaIndex</span>
+      <span class="tag">RAG · Agent</span>
+      <span class="tag violet">Enterprise Solution Design</span>
+      <span class="tag violet">Presales Architecture</span>
+      <span class="tag violet">Hybrid Cloud</span>
+      <span class="tag violet">RedHat OpenShift</span>
+      <span class="tag violet">Kubernetes</span>
+      <span class="tag magenta">UiPath / Automation Anywhere</span>
+      <span class="tag magenta">Blue Prism</span>
+      <span class="tag magenta">Business Development</span>
+      <span class="tag lime">OPC UA</span>
+      <span class="tag lime">Industrial IoT</span>
+      <span class="tag lime">Manufacturing AI</span>
+    </div>
+    <p class="text-xs text-white/50 mt-3">此处为初版清单，后续将随背景文档 V2 起同步细化。</p>
+  </div>
+</section>
+
+<div class="divider max-w-6xl mx-auto"></div>
+
+<!-- ============== STRUCTURAL CONSTRAINTS ============== -->
+<section id="constraints" class="relative py-24 px-6 max-w-6xl mx-auto">
+  <div class="reveal">
+    <div class="section-eyebrow">04 · Structural Constraints</div>
+    <h2 class="section-title text-3xl md:text-5xl mt-2">体制约束诊断 <span class="grad-text">Why You Are Underpriced</span></h2>
+    <p class="mt-4 text-white/70 max-w-2xl">
+      薪资滞涨、职级卡死不是能力问题，而是三层结构性约束的叠加：<b>地域折价 · 全球配额 · 组织架构</b>。这份诊断复用了首份深度分析报告的结论。
+    </p>
+  </div>
+
+  <div class="mt-12 grid md:grid-cols-3 gap-5">
+
+    <div class="glass rounded-2xl p-6 reveal">
+      <div class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-cyan/40 to-neon-violet/30 border border-white/10 flex items-center justify-center font-bold text-neon-cyan">01</div>
+        <div class="mono-line">constraint.geo</div>
+      </div>
+      <h3 class="mt-4 text-xl font-bold">地域折价 · CDI 0.8</h3>
+      <p class="mt-3 text-white/75 text-sm leading-relaxed">
+        大连 FNC 被定位为<b>成本型交付中心</b>而非创收中心，CDI 系数为 0.8，一线为 1.2。同职级、同工作内容、同项目量级下：
+      </p>
+      <div class="mt-4 glass-strong rounded-xl p-3 text-sm text-white/85">
+        大连薪资 ≈ 一线 ÷ 1.2 × 0.8 ≈ <b class="text-neon-cyan">2/3</b>
+      </div>
+      <p class="mt-3 text-xs text-white/50">影响权重：≈ 40 – 50%</p>
+    </div>
+
+    <div class="glass rounded-2xl p-6 reveal">
+      <div class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-violet/40 to-neon-magenta/30 border border-white/10 flex items-center justify-center font-bold text-neon-violet">02</div>
+        <div class="mono-line">constraint.global_quota</div>
+      </div>
+      <h3 class="mt-4 text-xl font-bold">全球配额 · 职级卡死</h3>
+      <p class="mt-3 text-white/75 text-sm leading-relaxed">
+        Band 晋升名额由全球总部统一分配，印度 / 美国核心城市占用绝大部分高阶名额，大连 FNC 获得的晋升配额极少。
+      </p>
+      <div class="mt-4 glass-strong rounded-xl p-3 text-sm text-white/85">
+        Band 7A 已停留 <b class="text-neon-violet">6-7 年</b>，非绩效问题
+      </div>
+      <p class="mt-3 text-xs text-white/50">影响权重：≈ 20 – 30%</p>
+    </div>
+
+    <div class="glass rounded-2xl p-6 reveal">
+      <div class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-magenta/40 to-neon-cyan/30 border border-white/10 flex items-center justify-center font-bold text-neon-magenta">03</div>
+        <div class="mono-line">constraint.org</div>
+      </div>
+      <h3 class="mt-4 text-xl font-bold">组织架构 · 决策外移</h3>
+      <p class="mt-3 text-white/75 text-sm leading-relaxed">
+        属地独立法人，业务决策权、预算审批权、职级审批权全部归属海外全球总部；亚太交付体系中印度团队资源优先级高于中国大连。
+      </p>
+      <div class="mt-4 glass-strong rounded-xl p-3 text-sm text-white/85">
+        本地自主调整空间 <b class="text-neon-magenta">极低</b>
+      </div>
+      <p class="mt-3 text-xs text-white/50">影响权重：≈ 15 – 25%</p>
+    </div>
+
+  </div>
+
+  <!-- callout -->
+  <div class="mt-10 glass-strong rounded-2xl p-6 md:p-8 neon-border reveal">
+    <div class="flex items-center gap-2">
+      <span class="tag violet">诊断结论</span>
+      <span class="tag">高置信度</span>
+    </div>
+    <p class="mt-4 text-lg md:text-xl leading-relaxed text-white/90">
+      三重约束叠加下，您当前的薪资位于 <b class="grad-text">大连本地 P30–P50 / 一线市场 P10–P20</b>。
+      被低估量级为 <b class="text-neon-cyan">30–75%</b>——这是结构性事实，不是能力问题。
+      解锁的正确姿势不是"继续内卷"或"立即裸辞"，而是<b class="text-neon-violet">"双轨过渡"</b>——在职完成品牌 · 客户 · 合规三项准备后再切换形态。
+    </p>
+  </div>
+</section>
+
+<div class="divider max-w-6xl mx-auto"></div>
+
+<!-- ============== KNOWLEDGE BASE ============== -->
+<section id="kb" class="relative py-24 px-6 max-w-6xl mx-auto">
+  <div class="reveal">
+    <div class="section-eyebrow">05 · Knowledge Base</div>
+    <h2 class="section-title text-3xl md:text-5xl mt-2">知识库 · <span class="grad-text">Second Brain</span></h2>
+    <p class="mt-4 text-white/70 max-w-2xl">
+      与我协作的所有产物都归档于此。目前是一期骨架，随时间持续填充。
+    </p>
+  </div>
+
+  <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+    <button type="button" data-ask="请给我介绍你的背景整理主档案的当前状态和结构，包含哪些内容、迭代到第几版了，帮我快速回顾" class="kb-card glass rounded-2xl p-6 block reveal text-left w-full">
+      <div class="flex items-center justify-between">
+        <span class="tag">01 · Profile</span>
+        <span class="mono-line text-xs">Private · Rolling</span>
+      </div>
+      <h3 class="mt-3 text-xl font-bold group-hover:text-neon-cyan">背景整理主档案</h3>
+      <p class="mt-2 text-sm text-white/70">个人信息、履历、能力清单、体制约束、迭代规划。所有分析的单一事实来源。</p>
+      <div class="mt-4 text-neon-cyan text-sm">🔒 通过 AI 分身对话获取 →</div>
+    </button>
+
+    <button type="button" data-ask="请概述我的《职业与独立化决策深度分析》的核心结论：定价、归因、独立化窗口评估、OPC 生态方向、90 天路线图与风险清单，一段话内讲完" class="kb-card glass rounded-2xl p-6 block reveal text-left w-full">
+      <div class="flex items-center justify-between">
+        <span class="tag violet">02 · Analysis</span>
+        <span class="mono-line text-xs">Private · Report</span>
+      </div>
+      <h3 class="mt-3 text-xl font-bold">职业 & 独立化决策 深度分析</h3>
+      <p class="mt-2 text-sm text-white/70">深度报告：定价 · 归因 · 独立化窗口 · OPC 生态 · 90 天路线图 · 风险清单。</p>
+      <div class="mt-4 text-neon-violet text-sm">🔒 通过 AI 分身对话获取 →</div>
+    </button>
+
+    <div class="kb-card glass rounded-2xl p-6 block reveal opacity-90">
+      <div class="flex items-center justify-between">
+        <span class="tag magenta">03 · Projects</span>
+        <span class="mono-line text-xs">TBD</span>
+      </div>
+      <h3 class="mt-3 text-xl font-bold">项目案例清单</h3>
+      <p class="mt-2 text-sm text-white/70">GenAI × 混合云 × RPA 项目组合，脱敏后可对外展示的案例卡。</p>
+      <div class="mt-4 text-white/50 text-sm">Placeholder · 待填充</div>
+    </div>
+
+    <div class="kb-card glass rounded-2xl p-6 block reveal opacity-90">
+      <div class="flex items-center justify-between">
+        <span class="tag lime">04 · Industrial AI</span>
+        <span class="mono-line text-xs">TBD</span>
+      </div>
+      <h3 class="mt-3 text-xl font-bold">OPC UA × LLM 融合研究</h3>
+      <p class="mt-2 text-sm text-white/70">工业互联网数据总线 + 生成式 AI Copilot / Agent 的技术地图与市场地图。</p>
+      <div class="mt-4 text-white/50 text-sm">Placeholder · 待填充</div>
+    </div>
+
+    <div class="kb-card glass rounded-2xl p-6 block reveal opacity-90">
+      <div class="flex items-center justify-between">
+        <span class="tag">05 · Career Tracking</span>
+        <span class="mono-line text-xs">TBD</span>
+      </div>
+      <h3 class="mt-3 text-xl font-bold">全球化职业跟踪</h3>
+      <p class="mt-2 text-sm text-white/70">三条路线的月度进度跟踪：IBM 内部 · 国内大厂 · 外企 Remote / 独立顾问。</p>
+      <div class="mt-4 text-white/50 text-sm">Placeholder · 待填充</div>
+    </div>
+
+    <div class="kb-card glass rounded-2xl p-6 block reveal opacity-90">
+      <div class="flex items-center justify-between">
+        <span class="tag violet">06 · Playbooks</span>
+        <span class="mono-line text-xs">TBD</span>
+      </div>
+      <h3 class="mt-3 text-xl font-bold">销售 & 交付 Playbook</h3>
+      <p class="mt-2 text-sm text-white/70">GenAI 项目从破冰 → 方案 → 报价 → 交付 → 复购 的可复用剧本。</p>
+      <div class="mt-4 text-white/50 text-sm">Placeholder · 待填充</div>
+    </div>
+
+  </div>
+
+  <div class="mt-8 text-xs text-white/50">
+    🔒 涉及个人隐私的档案不对外公开。您可以直接在右下角"AI 分身"里询问档案内容，AI 会基于原文回答。
+  </div>
+</section>
+
+<div class="divider max-w-6xl mx-auto"></div>
+
+<!-- ============== CONTACT ============== -->
+<section id="contact" class="relative py-28 px-6 max-w-6xl mx-auto">
+  <div class="glass-strong rounded-3xl p-8 md:p-14 neon-border relative overflow-hidden reveal">
+    <div class="aurora"></div>
+    <div class="relative">
+      <div class="section-eyebrow">06 · Contact</div>
+      <h2 class="section-title text-3xl md:text-5xl mt-2">
+        <span class="grad-text">Let's build something valuable.</span>
+      </h2>
+      <p class="mt-5 text-white/80 max-w-2xl leading-relaxed">
+        企业级生成式 AI 方案设计、混合云 · RPA 老系统的 AI 升级、工业 AI × OPC UA 场景咨询，欢迎洽谈。
+        <br/>项目式合作、年费顾问、技术评审、内训 & 分享均可。
+      </p>
+
+      <div class="mt-8 grid md:grid-cols-3 gap-4">
+        <div class="glass rounded-xl p-4">
+          <div class="mono-line">contact.channel</div>
+          <div class="text-lg font-semibold mt-1">Email</div>
+          <div class="text-white/70 text-sm mt-1">请替换为您希望公开的邮箱</div>
+        </div>
+        <div class="glass rounded-xl p-4">
+          <div class="mono-line">contact.social</div>
+          <div class="text-lg font-semibold mt-1">LinkedIn / 脉脉</div>
+          <div class="text-white/70 text-sm mt-1">建议以英文双语档案对外</div>
+        </div>
+        <div class="glass rounded-xl p-4">
+          <div class="mono-line">contact.location</div>
+          <div class="text-lg font-semibold mt-1">Dalian · Remote friendly</div>
+          <div class="text-white/70 text-sm mt-1">全国出差 · 全球 Remote 均可</div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="mailto:you@your-domain.com" class="btn-neon">发起合作</a>
+        <button type="button" data-ask="请给我讲讲你能为客户提供什么样的 GenAI 咨询/落地服务，典型交付形态和适合的项目类型" class="px-6 py-3 rounded-full border border-white/15 text-white/85 hover:border-neon-cyan hover:text-neon-cyan transition">与 AI 分身聊聊</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-12 pt-8 border-t border-white/5">
+    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-6 text-xs">
+      <div class="text-white/60 leading-relaxed max-w-xl">
+        <div class="text-white/80 font-semibold">© 2026 Richard Chen · 陳宏强 · chenhongqiang</div>
+        <div class="mt-1">Hong Qiang Chen. All Rights Reserved.</div>
+        <div class="mt-2 text-white/40">
+          Unauthorized reproduction, distribution, adaptation, or use—including AI/ML training—prohibited.
+          <br class="hidden md:block"/>Any reference to third parties (IBM, Huawei, etc.) is personal and non-endorsing.
+        </div>
+      </div>
+      <div class="text-right space-y-1">
+        <div class="mono-line text-white/50">Built with Three.js · GSAP · tsParticles · Tailwind</div>
+        <div class="mono-line text-white/40">v1.1 · <span id="year"></span>-07-07 · Dalian 🌐</div>
+        <div class="mono-line text-white/40">
+          <a href="https://github.com/chenhongqiang2025" class="hover:text-neon-cyan transition" target="_blank" rel="noopener">github.com/chenhongqiang2025</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SCRIPTS ============== -->
+<script>
+/* -------- Utility -------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* -------- data-ask handler: route to AI chat with a pre-composed question -------- */
+document.addEventListener('click', function(e){
+  const el = e.target.closest('[data-ask]');
+  if (!el) return;
+  e.preventDefault();
+  const question = el.getAttribute('data-ask');
+  // Open the chat panel (its button injected by chat-widget.js)
+  const chatBtn = document.querySelector('.hqc-chat-btn');
+  const chatPanel = document.querySelector('.hqc-chat-panel');
+  if (chatBtn && chatPanel) {
+    if (!chatPanel.classList.contains('open')) chatBtn.click();
+    setTimeout(() => {
+      const input = document.getElementById('hqc-chat-input');
+      const send = document.getElementById('hqc-chat-send');
+      if (input && send) {
+        input.value = question;
+        input.dispatchEvent(new Event('input'));
+        send.click();
+      }
+    }, 200);
+  }
+});
+
+/* -------- Cursor -------- */
+(function(){
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, .kb-card, .tilt').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+})();
+
+/* -------- Scroll progress -------- */
+(function(){
+  const bar = document.getElementById('scrollProgress');
+  const onScroll = () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight);
+    bar.style.width = (scrolled * 100) + '%';
+  };
+  document.addEventListener('scroll', onScroll, {passive:true});
+})();
+
+/* -------- GSAP reveals -------- */
+gsap.registerPlugin(ScrollTrigger);
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  gsap.to(el, {
+    opacity: 1, y: 0, duration: .9, ease: 'power3.out', delay: (i%6)*0.04,
+    scrollTrigger: { trigger: el, start: 'top 85%' }
+  });
+});
+
+/* -------- Tilt (3D hover) -------- */
+document.querySelectorAll('.tilt').forEach(el => {
+  const strength = 10;
+  el.addEventListener('mousemove', e => {
+    const rect = el.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - .5;
+    const y = (e.clientY - rect.top) / rect.height - .5;
+    el.style.transform = `perspective(900px) rotateY(${x*strength}deg) rotateX(${-y*strength}deg) translateZ(0)`;
+  });
+  el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+});
+
+/* -------- tsParticles (hero) -------- */
+tsParticles.load('tsparticles', {
+  fpsLimit: 60,
+  background: { color: 'transparent' },
+  particles: {
+    number: { value: 55, density: { enable: true, area: 900 } },
+    color: { value: ['#00e5ff','#a855f7','#ec4899'] },
+    shape: { type: 'circle' },
+    opacity: { value: { min: 0.15, max: 0.75 } },
+    size: { value: { min: 0.8, max: 2.4 } },
+    move: { enable: true, speed: 0.6, direction: 'none', outModes: { default: 'out' } },
+    links: { enable: true, distance: 160, color: '#5b6bff', opacity: 0.28, width: 1 }
+  },
+  interactivity: {
+    events: { onHover: { enable: true, mode: 'grab' } },
+    modes: { grab: { distance: 180, links: { opacity: .6 } } }
+  },
+  detectRetina: true
+});
+
+/* -------- Three.js hero: floating neural mesh -------- */
+(function(){
+  const canvas = document.getElementById('hero-3d');
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 100);
+  camera.position.set(0, 0, 8);
+
+  function resize() {
+    const w = canvas.clientWidth = canvas.parentElement.clientWidth;
+    const h = canvas.clientHeight = canvas.parentElement.clientHeight;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(w, h, false);
+    camera.aspect = w/h; camera.updateProjectionMatrix();
+  }
+  resize(); window.addEventListener('resize', resize);
+
+  // Points
+  const N = 240;
+  const positions = new Float32Array(N*3);
+  const colors = new Float32Array(N*3);
+  const palette = [ [0,229/255,255/255], [168/255,85/255,247/255], [236/255,72/255,153/255] ];
+  for (let i=0;i<N;i++){
+    positions[i*3+0] = (Math.random()-0.5)*10;
+    positions[i*3+1] = (Math.random()-0.5)*6;
+    positions[i*3+2] = (Math.random()-0.5)*6;
+    const c = palette[i%3];
+    colors[i*3+0]=c[0]; colors[i*3+1]=c[1]; colors[i*3+2]=c[2];
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions,3));
+  geo.setAttribute('color',    new THREE.BufferAttribute(colors,3));
+  const mat = new THREE.PointsMaterial({ size: 0.055, vertexColors: true, transparent: true, opacity: 0.9, depthWrite:false, blending: THREE.AdditiveBlending });
+  const points = new THREE.Points(geo, mat);
+  scene.add(points);
+
+  // Wire lines between near neighbors (sparse)
+  const lineGeo = new THREE.BufferGeometry();
+  const lineMat = new THREE.LineBasicMaterial({ color: 0x6a76ff, transparent:true, opacity:0.18, blending: THREE.AdditiveBlending, depthWrite:false });
+  const linePositions = [];
+  for (let i=0;i<N;i++){
+    for (let j=i+1;j<N;j++){
+      const dx = positions[i*3]-positions[j*3];
+      const dy = positions[i*3+1]-positions[j*3+1];
+      const dz = positions[i*3+2]-positions[j*3+2];
+      const d = Math.sqrt(dx*dx+dy*dy+dz*dz);
+      if (d < 1.1 && Math.random() < 0.35) {
+        linePositions.push(positions[i*3],positions[i*3+1],positions[i*3+2],positions[j*3],positions[j*3+1],positions[j*3+2]);
+      }
+    }
+  }
+  lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions,3));
+  const lines = new THREE.LineSegments(lineGeo, lineMat);
+  scene.add(lines);
+
+  // Central torus knot (subtle)
+  const knotGeo = new THREE.TorusKnotGeometry(1.4, 0.06, 200, 20, 2, 5);
+  const knotMat = new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent:true, opacity:0.18, wireframe:true });
+  const knot = new THREE.Mesh(knotGeo, knotMat);
+  scene.add(knot);
+
+  const mouse = new THREE.Vector2(0,0);
+  window.addEventListener('mousemove', e => {
+    mouse.x = (e.clientX / window.innerWidth - 0.5) * 2;
+    mouse.y = (e.clientY / window.innerHeight - 0.5) * 2;
+  });
+
+  const clock = new THREE.Clock();
+  function tick(){
+    const t = clock.getElapsedTime();
+    points.rotation.y = t*0.08 + mouse.x*0.4;
+    points.rotation.x = t*0.04 + mouse.y*0.25;
+    lines.rotation.copy(points.rotation);
+    knot.rotation.y = t*0.15;
+    knot.rotation.x = t*0.08;
+    // gentle breathing
+    const s = 1 + Math.sin(t*0.7)*0.02;
+    knot.scale.set(s,s,s);
+    renderer.render(scene, camera);
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+/* -------- Three.js: Skill orbit -------- */
+(function(){
+  const canvas = document.getElementById('skills-3d');
+  if (!canvas) return;
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+  camera.position.set(0, 0, 6);
+
+  function resize(){
+    const w = canvas.clientWidth = canvas.parentElement.clientWidth - 48;
+    const h = canvas.clientHeight = canvas.parentElement.clientHeight - 120;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+    renderer.setSize(w, h, false);
+    camera.aspect = w/h; camera.updateProjectionMatrix();
+  }
+  resize(); window.addEventListener('resize', resize);
+
+  // Central node
+  const coreGeo = new THREE.IcosahedronGeometry(0.7, 1);
+  const coreMat = new THREE.MeshBasicMaterial({ color:0x00e5ff, wireframe:true, transparent:true, opacity:0.65 });
+  const core = new THREE.Mesh(coreGeo, coreMat);
+  scene.add(core);
+
+  const glowGeo = new THREE.IcosahedronGeometry(0.75, 1);
+  const glowMat = new THREE.MeshBasicMaterial({ color:0xa855f7, wireframe:true, transparent:true, opacity:0.35 });
+  const glow = new THREE.Mesh(glowGeo, glowMat);
+  scene.add(glow);
+
+  // Orbits
+  const labels = ['GenAI','Hybrid Cloud','RPA','Architect','Delivery','BD','OPC UA','Industrial AI','Presales','Agent','RAG','Enterprise'];
+  const orbitGroup = new THREE.Group();
+  scene.add(orbitGroup);
+
+  const spriteFromText = (text, color) => {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 128;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = 'rgba(10,13,36,0.85)';
+    ctx.roundRect(0,0,c.width,c.height, 40);
+    ctx.fill();
+    ctx.strokeStyle = color; ctx.lineWidth = 4;
+    ctx.roundRect(2,2,c.width-4,c.height-4,40);
+    ctx.stroke();
+    ctx.fillStyle = '#e9ecff';
+    ctx.font = '600 56px Inter, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, c.width/2, c.height/2);
+    const tex = new THREE.CanvasTexture(c);
+    const mat = new THREE.SpriteMaterial({ map: tex, transparent: true });
+    const sp = new THREE.Sprite(mat);
+    sp.scale.set(1.2, 0.3, 1);
+    return sp;
+  };
+
+  const palette = ['#00e5ff','#a855f7','#ec4899'];
+  labels.forEach((label, idx) => {
+    const s = spriteFromText(label, palette[idx%3]);
+    const r = 2.2 + (idx%3)*0.55;
+    const theta = (idx / labels.length) * Math.PI * 2;
+    const phi = ((idx*37)%180) / 180 * Math.PI;
+    s.position.set(r*Math.sin(phi)*Math.cos(theta), r*Math.cos(phi), r*Math.sin(phi)*Math.sin(theta));
+    s.userData = { theta, phi, r, speed: 0.18 + (idx%5)*0.03 };
+    orbitGroup.add(s);
+  });
+
+  // Polyfill roundRect for older canvas
+  if (!CanvasRenderingContext2D.prototype.roundRect) {
+    CanvasRenderingContext2D.prototype.roundRect = function(x,y,w,h,r){
+      this.beginPath(); this.moveTo(x+r,y);
+      this.arcTo(x+w,y,x+w,y+h,r); this.arcTo(x+w,y+h,x,y+h,r);
+      this.arcTo(x,y+h,x,y,r); this.arcTo(x,y,x+w,y,r); this.closePath(); return this;
+    }
+  }
+
+  const mouse = new THREE.Vector2(0,0);
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = ((e.clientX-rect.left)/rect.width - .5)*2;
+    mouse.y = ((e.clientY-rect.top)/rect.height - .5)*2;
+  });
+
+  const clock = new THREE.Clock();
+  function tick(){
+    const t = clock.getElapsedTime();
+    core.rotation.y = t*0.6; core.rotation.x = t*0.3;
+    glow.rotation.y = -t*0.4; glow.rotation.x = -t*0.2;
+    const s = 1 + Math.sin(t*1.4)*0.06;
+    glow.scale.set(s,s,s);
+    orbitGroup.rotation.y = t*0.15 + mouse.x*0.5;
+    orbitGroup.rotation.x = mouse.y*0.4;
+    orbitGroup.children.forEach(child => {
+      const d = child.userData;
+      d.theta += d.speed * 0.003;
+      child.position.set(d.r*Math.sin(d.phi)*Math.cos(d.theta), d.r*Math.cos(d.phi), d.r*Math.sin(d.phi)*Math.sin(d.theta));
+    });
+    renderer.render(scene, camera);
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
+
+<!-- HQC AI 分身聊天挂件 -->
+<script src="./chat-widget.js" defer></script>
+
+</body>
+</html>
